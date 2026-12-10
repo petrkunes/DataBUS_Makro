@@ -28,7 +28,7 @@ WEIGHT_UNIT = "grams"
 #   archVed (excavation lead) -> collector;  Botanik (botanist) -> dataset PI and sample analyst.
 CONTACT_COLUMNS = {"collector": "archVed", "datasetpi": "Botanik", "sampleanalyst": "Botanik"}
 
-ADDED_COLUMNS = ["country", "taxon", "element", "value", "units"] + list(CONTACT_COLUMNS)
+ADDED_COLUMNS = ["country", "taxon", "element", "value", "units", "geochrontype", "age_type"] + list(CONTACT_COLUMNS)
 
 # Country codes are changed to coutry names
 COUNTRY_MAP = {
@@ -78,7 +78,7 @@ TAXON_MAP = {
     "Bromus spec.": "Bromus sp.",
     "Bryozooa": "Bryozoa",
     "Bryum pseudotriquetrum": "Ptychostomum pseudotriquetrum",
-    "Calliergon sarmentosum": "Sarmentypnum sarmentosum",
+    "Calliergon sarmentosum": "Warnstorfia exannulata",
     "Campanula spec.": "Campanula sp.",
     "Camptothecium lutescens": "Homalothecium lutescens",
     "Campylium elodes": "Campyliadelphus elodes",
@@ -97,7 +97,8 @@ TAXON_MAP = {
     "Carex ovalis": "Carex leporina",
     "Carex riparia/vesicaria": "Carex riparia/C. vesicaria",
     "Carex rostrata/vesicaria": "Carex rostrata/C. vesicaria",
-    "Carex sect. vulpinae": "Carex sp.",
+    "Carex sect. phycocystis": "Carex sp.",
+    "Carex sect. vulpinae": "Carex otrubae/C. vulpina",
     "Carex serotina": "Carex oederi",
     "Carex sp. (2D) - bicarpelátní": "Carex (2-carpellate)",
     "Carex sp. (3D) - tricarpelátní": "Carex (3-carpellate)",
@@ -108,6 +109,7 @@ TAXON_MAP = {
     "Carex typ acutiformis/flacca/flava agg.": "Carex sp.",
     "Carex viridula": "Carex oederi",
     "Carex viridula (serotina)": "Carex oederi",
+    "cf.# Sorbus spec.": "cf. Sorbus sp.",
     "Chara spec.": "Chara sp.",
     "Chenopodium glaucum/rubrum": "Chenopodium glaucum/C. rubrum",
     "Chenopodium spec.": "Chenopodium sp.",
@@ -118,98 +120,188 @@ TAXON_MAP = {
     "Cornus cf.# sanguinea": "Cornus cf. C. sanguinea",
     "Corylus#": "Corylus sp.",
     "Crataegus spec.": "Crataegus sp.",
-    "Cratoneurum commutatum": "Cratoneuron commutatum",
+    "Cratoneuron commutatum": "Palustriella commutata",
+    "Cratoneuron decipiens": "Palustriella decipiens",
+    "Cratoneurum commutatum": "Palustriella commutata",
     "Cuscuta spec.": "Cuscuta sp.",
+    "Dianthus carthusianorum s.str.": "Dianthus carthusianorum",
     "Dianthus spec.": "Dianthus sp.",
-    "Drepanocladus exannulatus/fluitans": "Drepanocladus exannulatus/D. fluitans",
+    "Dicranella palustris": "Diobelonella palustris",
+    "Drepanocladus cossonii": "Scorpidium cossonii",
+    "Drepanocladus exannulatus": "Warnstorfia exannulata",
+    "Drepanocladus exannulatus/fluitans": "Warnstorfia exannulata/W. fluitans",
+    "Drepanocladus fluitans": "Warnstorfia fluitans",
+    "Drepanocladus intermedius": "Scorpidium cossonii/S. revolvens",
+    "Drepanocladus revolvens s. str.": "Scorpidium revolvens",
+    "Drepanocladus vernicosus": "Hamatocaulis vernicosus",
+    "dřevo": "Spermatophyta (arboreal)",
     "Eleocharis ovata/uniglumis": "Eleocharis ovata/E. uniglumis",
     "Epilobium parviflorum/hirsutum": "Epilobium parviflorum/E. hirsutum",
+    "Eurhynchium": "Eurhynchium sp.",
+    "Eurhynchium hians": "Oxyrrhynchium hians",
     "Fragaria cf.# vesca": "Fragaria cf. F. vesca",
     "Fragaria spec.": "Fragaria sp.",
     "Fragaria/Potentilla": "Potentilla/Fragaria",
     "Fraxinus spec.": "Fraxinus sp.",
+    "Fumaria officinalis s.l.": "Fumaria officinalis",
+    "Fumaria officinalis#": "Fumaria officinalis",
     "Galeopsis bifida/tetrahita": "Galeopsis bifida/G. tetrahit",
     "Galeopsis spec.": "Galeopsis sp.",
+    "Galeopsis speciosa#": "Galeopsis speciosa",
     "Galium cf.# aparine": "Galium cf. G. aparine",
     "Galium spec.": "Galium sp.",
+    "Glechoma hederacea s.l.": "Glechoma hederacea agg.",
     "Glyceria spec.": "Glyceria sp.",
     "Hieracium spec.": "Hieracium sp.",
     "Homalothecium nitens": "Tomentypnum nitens",
+    "Hordeum vulgare mehrz.": "Hordeum vulgare",
+    "Hypericum perforatum s.str.": "Hypericum perforatum",
     "Hypericum spec.": "Hypericum sp.",
+    "Hypnum lindbergii": "Calliergonella lindbergii",
+    "jehličnan indet.": "Coniferae",
     "Juncus conglomeratus/effusus": "Juncus effusus/J. conglomeratus",
     "Juncus spec.": "Juncus sp.",
     "Lamium spec.": "Lamium sp.",
     "Lemna minor/gibba": "Lemna minor/L. gibba",
     "Lemna spec.": "Lemna sp.",
     "Leontodon spec.": "Leontodon sp.",
+    "Leskeella nervosa": "Pseudoleskeella nervosa",
     "Linum spec.": "Linum sp.",
+    "listnáč indet.": "Angiospermae undiff. (hardwood trees)",
+    "listnáč indet.": "Angiospermae undiff. (hardwood trees) ",
+    "Lotus corniculatus s. str.": "Lotus corniculatus",
+    "Lotus corniculatus/uliginosus": "Lotus corniculatus/L. pedunculatus",
     "Luzula spec.": "Luzula sp.",
     "Lycopus europaeus/exaltatus": "Lycopus europaeus/L. exaltatus",
+    "Lycopus europaeus/exaltaus": "Lycopus europaeus/L. exaltatus",
     "Lysimachia spec.": "Lysimachia sp.",
+    "Melissa": "Melissa sp.",
     "Mentha aquatica/arvensis": "Mentha aquatica/M. arvensis",
     "Mentha arvensis/aquatica": "Mentha aquatica/M. arvensis",
     "Mentha spec.": "Mentha sp.",
-    "Myosotis spec.": "Myosotis sp.",
+    "Mnium undulatum": "Plagiomnium undulatum",
+    "Molinia caerulea ssp. arundinacea": "Molinia arundinacea",
     "Mylia annomala": "Mylia anomala",
+    "Myosotis spec.": "Myosotis sp.",
+    "Neckera complanata": "Alleniella complanata",
+    "Odontites verna ssp. serotina": "Odontites vernus subsp. serotinus",
     "Oenanthe/Cicuta": "Cicuta/Oenanthe",
+    "Oxycoccus": "Vaccinium sect. Oxycoccus",
     "Papaver dubium/rhoeas": "Papaver dubium/P. rhoeas",
     "Papaver spec.": "Papaver sp.",
+    "Persicaria lapathifolia agg.": "Persicaria lapathifolia sensu lato",
+    "Persicaria lapathifolia s.str.": "Persicaria lapathifolia",
+    "Phleum pratense s.str.": "Phleum pratense",
     "Picea/Larix": "Larix/Picea",
     "Picea/Pinus": "Pinus/Picea",
+    "Picris hieracioides s.l.": "Picris hieracioides",
     "Pinus cf.# sylvestris": "Pinus cf. P. sylvestris",
     "Pinus spec.": "Pinus sp.",
     "Plantago lanceolata/maritima": "Plantago lanceolata/P. maritima",
+    "Plantago major s.l.": "Plantago major sensu lato",
+    "Poa palustris#": "Poa palustris",
+    "Polygonum aviculare agg.": "Polygonum aviculare group",
     "Polygonum convolvulus/aviculare": "Polygonum convolvulus/P. aviculare",
+    "Polygonum hydropiper/mite": "Persicaria hydropiper/P. mitis",
+    "Polygonum hydropiper#": "Persicaria hydropiper",
+    "Polygonum lapathifolium agg.": "Persicaria lapathifolia sensu lato",
+    "Polygonum lapathifolium s.str.#": "Persicaria lapathifolia",
+    "Polygonum mite#": "Persicaria mitis",
     "Polygonum spec.": "Polygonum sp.",
+    "Polygonum/Pesicaria": "Bistorta/Persicaria/Polygonum",
     "Populus spec.": "Populus sp.",
+    "Portulaca oleracea s.l.": "Portulaca oleracea",
     "Potamogeton crispus/natans": "Potamogeton crispus/P. natans",
+    "Potamogeton plantagineus": "Potamogeton coloratus",
     "Potamogeton spec.": "Potamogeton sp.",
     "Potentilla spec.": "Potentilla sp.",
     "Primula elatior/veris": "Primula elatior/P. veris",
     "Prunella cf.# vulgaris": "Prunella cf. P. vulgaris",
     "Prunella vulgaris/laciniata": "Prunella vulgaris/P. laciniata",
+    "Prunus spec.!": "Prunus sp.",
     "Quercus spec.": "Quercus sp.",
     "Ranunculus acris/repens": "Ranunculus acris/R. repens",
+    "Ranunculus aquatilis agg.#": "Ranunculus aquatilis group",
+    "Ranunculus auricomus aggr.": "Ranunculus auricomus agg.",
     "Ranunculus repens/bulbosus": "Ranunculus repens/R. bulbosus",
+    "Ranunculus spec.#": "Ranunculus sp.",
+    "Ranunculus subgen. Ranunculus": "Ranunculus subg. Ranunculus",
+    "Rhinanthus#": "Rhinanthus sp.",
     "Rosa spec.": "Rosa sp.",
     "Rubus caesius/fruticosus": "Rubus caesius/R. fruticosus",
+    "Rubus fruticosus aggr.": "Rubus fruticosus agg.",
     "Rubus fruticosus/idaeus": "Rubus fruticosus/R. idaeus",
     "Rubus spec.": "Rubus sp.",
     "Rumex acetosa/arifolius": "Rumex acetosa/R. arifolius",
+    "Rumex acetosella agg.": "Rumex acetosella sensu lato",
+    "Rumex obtusifolius s.l.": "Rumex obtusifolius sensu lato",
     "Rumex spec.": "Rumex sp.",
     "Salix spec.": "Salix sp.",
     "Sambucus nigra/racemosa": "Sambucus nigra/S. racemosa",
     "Sambucus spec.": "Sambucus sp.",
     "Schoenoplectus spec.": "Schoenoplectus sp.",
+    "Scirpus cespitosus": "Trichophorum cespitosum",
     "Scirpus cf.# lacustris": "Scirpus cf. S. lacustris",
+    "Scirpus hudsonianus": "Trichophorum pumilum",
+    "Scirpus mucronatus": "Schoenoplectus mucronatus",
+    "Scirpus pumilus": "Trichophorum pumilum",
     "Scirpus spec.": "Scirpus sp.",
+    "Scirpus triqueter": "Schoenoplectus triqueter",
+    "Scleranthus annuus s.str.": "Scleranthus annuus",
+    "Scleropodium purum": "Pseudoscleropodium purum",
     "Scorpidium scorpidoides": "Scorpidium scorpidoides",
     "Silene spec.": "Silene sp.",
+    "Solanum luteum": "Solanum villosum",
     "Solanum spec.": "Solanum sp.",
     "Sonchus spec.": "Sonchus sp.",
+    "Sparganium erectum s.l.": "Sparganium erectum",
+    "Sparganium erectum s.str.": "Sparganium erectum subsp. erectum",
+    "Sparganium erectum s.str.#": "Sparganium erectum subsp. erectum",
+    "Sparganium erectum ssp. microcarpum": "Sparganium erectum subsp. microcarpum",
+    "Sphagnum magellanicum agg.": "Sphagnum divinum/S.medium",
     "Sphagnum medium/divinum": "Sphagnum divinum/S. medium",
+    "Sphagnum nemoreum": "Sphagnum capillifolium",
     "Sphagnum recurvum agg": "Sphagnum recurvum agg.",
     "Sphagnum spec.": "Sphagnum sp.",
     "Stachys spec.": "Stachys sp.",
     "Stellaria graminea/palustris": "Stellaria graminea/S. palustris",
+    "Stellaria graminea/uliginosa": "Stellaria graminea/S. alsine",
+    "Stellaria media#": "Stellaria media",
     "Stellaria spec.": "Stellaria sp.",
+    "Taraxacum cf.# officinale agg.": "Taraxacum sp.",
+    "Taraxacum officinale aggr.": "Taraxacum officinale group",
     "Taraxacum spec.": "Taraxacum sp.",
+    "Taxiphyllum depressum": "Taxiphyllum wissgrillii",
     "Thalictrum spec.": "Thalictrum sp.",
+    "Thuidium philibertii": "Thuidium assimile",
     "Tilia spec.": "Tilia sp.",
     "Trifolium campestre/dubium": "Trifolium campestre/T. dubium",
+    "Trifolium pratense s.l.": "Trifolium pratense",
+    "Trifolium repens s. str.#": "Trifolium repens",
     "Trifolium spec.": "Trifolium sp.",
     "Triglochin maritimum": "Triglochin maritima",
+    "Triticum aestivum s.str.": "Triticum aestivum",
     "Typha angustifolia/latifolia": "Typha latifolia/T. angustifolia",
     "Typha latifolia/angustifolia": "Typha latifolia/T. angustifolia",
     "Typha spec.": "Typha sp.",
-    "uhlíky (ca 1mm)": "Charcoal",  # Czech for "charcoal (ca 1 mm)"
     "Ulmus spec.": "Ulmus sp.",
+    "Urtica spec.#": "Urtica sp.",
     "Vaccinium cf.# myrtillus": "Vaccinium cf. V. myrtillus",
+    "Vaccinium uliginosum (agg.)": "Vaccinium uliginosum",
+    "Vaccinium uliginosum aggr.": "Vaccinium uliginosum",
+    "Valeriana dioica#": "Valeriana dioica",
+    "Valeriana officinalis#": "Valeriana officinalis",
     "Valeriana spec.": "Valeriana sp.",
     "Valerianella spec.": "Valerianella sp.",
     "Veronica beccabunga/anagallis-aquatica": "Veronica anagallis-aquatica/V. beccabunga",
+    "Veronica hederifolia s. l.": "Veronica hederifolia agg.",
+    "Veronica opaca#": "Veronica opaca",
     "Veronica spec.": "Veronica sp.",
     "Viola arvensis/tricolor": "Viola arvensis/V. tricolor",
+    "Viola arvensis#": "Viola arvensis",
+    "Viola canina s.str.": "Viola canina",
+    "Viola reichenbachiana/riviana#": "Viola reichenbachiana/V. riviniana",
+    "Viola reichenbachiana#": "Viola reichenbachiana",
     "Viola spec.": "Viola sp.",
     
 }
@@ -315,6 +407,27 @@ ELEMENT_TAXON_OVERRIDES = {
     # "original_code": ("replacement taxon", "replacement element"),
 }
 
+# Czech dating method (metoda) -> Neotoma ndb.geochrontypes.geochrontype.
+# Methods not listed here (for example "jiné", the depth-age model values) give a blank cell.
+METODA_MAP = {
+    "C14 datace": "Carbon-14",
+    "14C datace": "Carbon-14",
+}
+
+AGE_TYPE_MAP = {
+    "C14 datace": "Radiocarbon years BP",
+    "14C datace": "Radiocarbon years BP",
+}
+
+# Original taxon (Vysledky_Taxon) -> (replacement taxon, replacement element).
+# Applied after ELEMENT_TAXON_OVERRIDES, so it wins when both rules match.
+# Use None as the element to keep the element already assigned to the row.
+TAXON_OVERRIDES = {
+    "brouci (krovky)": ("Coleoptera", "wing"),
+    "chrostíci": ("Trichoptera", "larval case"),
+    "mravenec (hlava)": ("Formicidae", "carapax"),
+
+}
 
 def _number(text):
     """Return a float from a CSV cell, or None when it is blank."""
@@ -433,8 +546,19 @@ def add_columns(rows):
         # Override both values when the original element code has a special rule.
         if code in ELEMENT_TAXON_OVERRIDES:
             out["taxon"], out["element"] = ELEMENT_TAXON_OVERRIDES[code]
+
+        # Override taxon (and optionally element) when the original taxon has a special rule.
+        if raw_taxon in TAXON_OVERRIDES:
+            new_taxon, new_element = TAXON_OVERRIDES[raw_taxon]
+            out["taxon"] = new_taxon
+            if new_element is not None:
+                out["element"] = new_element
         
         out["country"] = COUNTRY_MAP.get(row["Stat"], row["Stat"])
+        metoda = (row.get("metoda") or "").strip()
+        out["geochrontype"] = METODA_MAP.get(metoda, "")
+        datace_c14 = (row.get("Datace C14") or "").strip()
+        out["age_type"] = AGE_TYPE_MAP.get(datace_c14, "")
         out["value"] = "" if value is None else _text(value)
         out["units"] = units
         for column, raw_column in CONTACT_COLUMNS.items():

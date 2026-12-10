@@ -98,8 +98,55 @@ for filename in filenames:
             logfile, databus, conn,
         )  # fmt: skip
         nh.run_step(
+            "Publications", "publications",
+            lambda csv_file=csv_file, databus=databus: nv.valid_publication(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Geochron Datasets", "geodataset",
+            lambda csv_file=csv_file, databus=databus: nv.valid_geochron_dataset(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Chronologies", "chronologies",
+            lambda csv_file=csv_file, databus=databus: nv.valid_chronologies(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Chron Controls", "chron_controls",
+            lambda csv_file=csv_file, databus=databus: nv.valid_chroncontrols(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Geochron", "geochron",
+            lambda csv_file=csv_file, databus=databus: nv.valid_geochron(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Geochron Control", "geochroncontrol",
+            lambda databus=databus: nv.valid_geochroncontrol(cur=cur, databus=databus),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
             "Samples", "samples",
             lambda csv_file=csv_file, databus=databus: nv.valid_sample(
+                cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
+            ),
+            logfile, databus, conn,
+        )  # fmt: skip
+        nh.run_step(
+            "Sample Ages", "sample_age",
+            lambda csv_file=csv_file, databus=databus: nv.valid_sample_age(
                 cur=cur, yml_dict=yml_dict, csv_file=csv_file, databus=databus
             ),
             logfile, databus, conn,

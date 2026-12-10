@@ -7,7 +7,7 @@ input_file = Path("data/Makro_CZSK_Export_whole_mod.csv")
 output_dir = input_file.parent / "data-single"
 column = "Vysledky_Objekt"
 
-selected_values = {"Darko", "Profil_Stankovany_2B"}
+selected_values = {"JC-6-B", "Darko", "Profil_Stankovany_2B"}
 
 # Read everything as text to preserve IDs, leading zeros, and empty cells.
 df = pd.read_csv(

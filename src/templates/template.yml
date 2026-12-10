@@ -17,6 +17,14 @@ metadata:
   neotoma: ndb.datasetdatabases.databasename
   required: true
   value: European Plant Macrofossil Database
+- column: dataprocessor
+  neotoma: ndb.datasetprocessor.contactname
+  required: true
+  value: Kuneš, P.
+- column: datasetnotes
+  neotoma: ndb.datasets.notes
+  required: true
+  value: Data contributed by Plant macrofossil database of the Czech and Slovak Republic via Petra Hájková
 ### Sites
 - column: Naleziste
   neotoma: ndb.sites.sitename
@@ -108,11 +116,92 @@ metadata:
   rowwise: true
   type: string
 ### Samples
-- column: Vzorky_Vzorek
-  neotoma: ndb.samples.samplename
+- column: age_model_type
+  neotoma: ndb.chronologies.agemodel
+  required: false
+  rowwise: true
+  type: str
+- column: age_model_type
+  neotoma: ndb.sampleages.agemodel
+  notes: dropdown list option
+  required: false
+  rowwise: false
+  schema: sisal
+  table: Original chronology
+  type: str
+  vocab: [linear, linear between dates, polynomial fit, polynomial fit omitting outliers,
+    Bayesian, Bayesian Bacon, Bayesian Bchron, StalAge, StalAge and other, Clam, COPRA,
+    OxCal, mixed (add note to notes sheet), other (add note to notes sheet), unknown]
+
+
+# - column: Vzorky_Vzorek
+#   neotoma: ndb.samples.samplename
+#   required: false
+#   rowwise: true
+#   type: string
+### Sample Ages / Geochronologies
+# - column: Datace_Vzorek
+#   neotoma: ndb.geochronology.sampleid
+#   required: false
+#   rowwise: true
+#   type: string
+- column: labCislo
+  neotoma: ndb.geochronology.labnumber
   required: false
   rowwise: true
   type: string
+- column: labCislo
+  neotoma: ndb.samples.labnumber
+  required: false
+  rowwise: true
+  type: string
+- column: geochrontype
+  neotoma: ndb.geochronology.geochrontypeid
+  required: false
+  rowwise: true
+  type: str
+- column: age_type
+  neotoma: ndb.geochronology.agetypeid
+  required: false
+  rowwise: true
+  type: str
+- column: C14-BP
+  neotoma: ndb.geochronology.age
+  rowwise: true
+  type: float
+- column: stDevC14
+  neotoma: ndb.geochronology.erroryounger
+  rowwise: true
+  type: float
+- column: stDevC14
+  neotoma: ndb.geochronology.errorolder
+  rowwise: true
+  type: float
+- column: podvzor
+  neotoma: ndb.chroncontrols.depth
+  rowwise: true
+  type: float
+#   - column: datetype
+#     neotoma: ndb.chroncontrols.chroncontroltypeid
+#     rowwise: true
+#     type: string
+#   - column: corrage
+#     neotoma: ndb.chroncontrols.age
+#     rowwise: true
+#     type: float
+#   - column: interpage
+#     neotoma: ndb.chronologies.age
+#     default: true
+#     chronologyname: Darko depth-age model
+#     isdefault: true
+#     rowwise: true
+#     type: float
+#   - column: interpage
+#     neotoma: ndb.sampleages.age
+#     chronologyname: Darko depth-age model
+#     rowwise: true
+#     type: float
+
 ### Contacts
 # FIX: the raw file has "Roleček J., BÚ AVČR Brno" / "Hájková P.", which nh.get_contacts cannot
 # match (it expects "Family, Initials."). prepare_makro.py rewrites them as "Roleček, J." and
@@ -153,6 +242,17 @@ metadata:
   required: true
   rowwise: true
   type: string
+### Publications
+- column: PoznVyzk
+  neotoma: ndb.publications.citation
+  required: false
+  rowwise: false
+  type: string
+# - column: rokPub
+#   neotoma: ndb.publications.year
+#   required: false
+#   rowwise: false
+#   type: int
 ### What is missing to be mapped:
 #   Radiocarbon dates : labCislo, C14-BP, stDevC14, cal-C14, Age_type_ID (-> geochron / chronology)
 #   Publication       : autPub / rokPub are empty in this file
